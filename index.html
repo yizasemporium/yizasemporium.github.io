@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yiza's Emporium</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+        }
+        .header-bg {
+            background-color: #332233;
+            backdrop-filter: blur(8px);
+        }
+        .hero-bg {
+            background-image: url('bg.png');
+            background-position: center;
+            background-size: cover;
+        }
+        .cart-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 150;
+        }
+        .cart-modal {
+            background-color: #332233;
+            color: #ffffff;
+        }
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slider img {
+            width: 100%;
+            flex-shrink: 0;
+            display: block;
+        }
+        .slider-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.7);
+            color: #000;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        .slider-nav-btn:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+        .prev-btn { left: 0.5rem; }
+        .next-btn { right: 0.5rem; }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Classes for animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .fade-in-1 { animation-delay: 0.2s; }
+        .fade-in-2 { animation-delay: 0.4s; }
+        .fade-in-3 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="header-bg shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center text-white">
+            <div class="flex">
+                <img src="logo.png" class="h-12 w-12 mr-3 rounded-full" alt="Yiza's Emporium Logo" class="h-10 w-10 mr-3">
+                <a href="#" class="text-3xl font-extrabold text-white fade-in">Yiza's Emporium</a>
+            </div>
+            <div class="flex items-center space-x-6 fade-in fade-in-1">
+                <a href="#" class="text-gray-300 hover:text-white transition-colors">Home</a>
+                <a href="#collections" class="text-gray-300 hover:text-white transition-colors">Collections</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-[80vh] flex items-center justify-center text-center text-white">
+        <div class="bg-black bg-opacity-70 p-8 md:p-12 rounded-lg shadow-xl max-w-2xl mx-4 fade-in fade-in-2">
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+                Online Store for Modest Fashion & Accessories
+            </h1>
+            <p class="mt-4 md:mt-6 text-lg md:text-xl font-medium">
+                Shop online with us for elegance, quality, and convenience!
+            </p>
+            <a href="#collections" class="mt-8 md:mt-10 inline-block bg-[#D81B60] text-white font-semibold py-3 px-8 rounded-full
+                shadow-lg transition-all transform hover:scale-105 active:scale-95">
+                Start Shopping
+            </a>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="py-16 md:py-24 container mx-auto px-4 fade-in fade-in-3">
+        <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Our Collections</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+            <!-- Product cards will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Floating Shopping Cart Button -->
+    <button id="cart-button" class="fixed bottom-8 right-8 bg-[#D81B60] text-white p-4 rounded-full
+        shadow-lg transition-transform duration-300 transform hover:scale-110 active:scale-95 z-[100]">
+        <!-- ShoppingCart icon from a simple SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none
+            text-white bg-gray-800 rounded-full transform translate-x-1/2 -translate-y-1/2">
+            0
+        </span>
+    </button>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal-overlay">
+        <div class="cart-modal p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-lg relative">
+            <button id="close-cart-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                <!-- X icon as a simple SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                </svg>
+            </button>
+            <h2 class="text-3xl font-bold mb-6 text-center">Your Cart</h2>
+            <div id="cart-items" class="max-h-80 overflow-y-auto mb-6 pr-2">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+            <div id="cart-total" class="flex justify-between items-center px-4 py-2 text-xl font-bold rounded-lg bg-gray-800 mt-4">
+                <span>Total:</span>
+                <span id="total-price">₦0</span>
+            </div>
+            <button id="whatsapp-order-button" class="w-full bg-[#D81B60] text-white font-semibold py-3 px-6 rounded-full
+                transition-colors flex items-center justify-center space-x-2 transform active:scale-95 mt-4">
+                <span>Place Order via WhatsApp</span>
+                <!-- ChevronsRight icon as a simple SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-[#332233] py-8 text-center text-gray-400">
+        <p>Shop with us for elegance, quality, and convenience!</p>
+        <div class="mt-4 flex flex-col items-center space-y-2">
+            <a href="tel:08167357149" class="hover:underline">WhatsApp: 08167357149</a>
+            <a href="mailto:yizasemporium@gmail.com" class="hover:underline">Email: yizasemporium@gmail.com</a>
+        </div>
+        <div class="mt-6 text-gray-500">
+            &copy; 2024 Yiza's Emporium. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Elements ---
+            const collectionsGrid = document.querySelector('#collections .grid');
+            const cartButton = document.getElementById('cart-button');
+            const cartCountSpan = document.getElementById('cart-count');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartModalButton = document.getElementById('close-cart-modal');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const whatsappOrderButton = document.getElementById('whatsapp-order-button');
+            const totalPriceSpan = document.getElementById('total-price');
+
+            // --- Cart State ---
+            let cart = [];
+            let allProducts = [];
+
+            // --- Function to fetch and render collections ---
+            async function fetchAndRenderCollections() {
+                try {
+                    const response = await fetch('products.json');
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    allProducts = await response.json();
+                    renderCollections(allProducts);
+                } catch (error) {
+                    console.error("Could not fetch products:", error);
+                    collectionsGrid.innerHTML = `<p class="text-center text-red-500">Error loading products. Please make sure products.json is in the same folder.</p>`;
+                }
+            }
+
+            // --- Function to render collection cards with image sliders ---
+            function renderCollections(products) {
+                collectionsGrid.innerHTML = products.map((product, index) => `
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl text-white">
+                        <div class="slider-container" data-product-index="${index}">
+                            <div class="slider">
+                                ${product.images.map(image => `<img src="${image}" alt="${product.name}" class="w-full h-64 object-cover" />`).join('')}
+                            </div>
+                            <button class="slider-nav-btn prev-btn" data-direction="prev">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                            </button>
+                            <button class="slider-nav-btn next-btn" data-direction="next">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl md:text-2xl font-bold mb-2">${product.name}</h3>
+                            <p class="text-gray-200 text-sm mb-4">${product.description}</p>
+                            <p class="text-2xl font-bold text-white mt-2">₦${product.price.toLocaleString('en-NG')}</p>
+                            <button
+                                class="add-to-cart-button w-full bg-[#D81B60] hover:bg-pink-700 text-white font-semibold py-3 px-4 rounded-full
+                                    transition-colors transform active:scale-95 mt-4"
+                                data-name="${product.name}">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Attach event listeners for Add to Cart buttons
+                document.querySelectorAll('.add-to-cart-button').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const productName = event.target.getAttribute('data-name');
+                        const product = allProducts.find(p => p.name === productName);
+                        addToCart(product);
+                    });
+                });
+
+                // Attach event listeners for slider navigation
+                document.querySelectorAll('.slider-nav-btn').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const sliderContainer = event.target.closest('.slider-container');
+                        if (!sliderContainer) return;
+                        
+                        const direction = event.target.getAttribute('data-direction');
+                        const slider = sliderContainer.querySelector('.slider');
+                        const productIndex = parseInt(sliderContainer.getAttribute('data-product-index'));
+                        const product = allProducts[productIndex];
+                        
+                        let currentImageIndex = parseInt(sliderContainer.getAttribute('data-image-index') || 0);
+
+                        if (direction === 'next') {
+                            currentImageIndex = (currentImageIndex + 1) % product.images.length;
+                        } else if (direction === 'prev') {
+                            currentImageIndex = (currentImageIndex - 1 + product.images.length) % product.images.length;
+                        }
+                        
+                        sliderContainer.setAttribute('data-image-index', currentImageIndex);
+                        slider.style.transform = `translateX(-${currentImageIndex * 100}%)`;
+                    });
+                });
+            }
+
+            // --- Function to add an item to the cart ---
+            function addToCart(product) {
+                const existingItem = cart.find(item => item.name === product.name);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ ...product, quantity: 1 });
+                }
+                updateCartUI();
+            }
+
+            // --- Function to remove an item from the cart ---
+            function removeFromCart(productName) {
+                const itemIndex = cart.findIndex(item => item.name === productName);
+                if (itemIndex > -1) {
+                    if (cart[itemIndex].quantity > 1) {
+                        cart[itemIndex].quantity--;
+                    } else {
+                        cart.splice(itemIndex, 1);
+                    }
+                    updateCartUI();
+                }
+            }
+
+            // --- Function to update the cart UI ---
+            function updateCartUI() {
+                const cartItemCount = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCountSpan.textContent = cartItemCount;
+
+                cartItemsContainer.innerHTML = '';
+                let totalCost = 0;
+
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-gray-400 text-center py-4">Your cart is empty.</p>';
+                } else {
+                    cart.forEach(item => {
+                        totalCost += item.price * item.quantity;
+                        const itemElement = document.createElement('div');
+                        itemElement.classList.add('flex', 'justify-between', 'items-center', 'bg-gray-800', 'p-4', 'rounded-lg', 'mb-2', 'shadow-sm');
+                        itemElement.innerHTML = `
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gray-700 rounded-md mr-4 flex-shrink-0"
+                                    style="background-image: url('${item.images[0]}'); background-size: cover;"></div>
+                                <div>
+                                    <p class="text-lg font-semibold">${item.name}</p>
+                                    <p class="text-sm text-gray-400">Qty: ${item.quantity}</p>
+                                    <p class="text-sm font-semibold text-white">₦${item.price.toLocaleString('en-NG')}</p>
+                                </div>
+                            </div>
+                            <button class="remove-from-cart-button text-gray-400 hover:text-white transition-colors" data-name="${item.name}">
+                                <!-- Trash2 icon as a simple SVG -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 6h18" />
+                                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                                    <line x1="10" x2="10" y1="11" y2="17" />
+                                    <line x1="14" x2="14" y1="11" y2="17" />
+                                </svg>
+                            </button>
+                        `;
+                        cartItemsContainer.appendChild(itemElement);
+                    });
+                }
+                
+                totalPriceSpan.textContent = `₦${totalCost.toLocaleString('en-NG')}`;
+
+                // Re-attach event listeners for remove buttons
+                document.querySelectorAll('.remove-from-cart-button').forEach(button => {
+                    button.addEventListener('click', (event) => {
+                        const productName = event.currentTarget.getAttribute('data-name');
+                        removeFromCart(productName);
+                    });
+                });
+            }
+            
+            // --- Show/Hide Modal Functions ---
+            function showCartModal() {
+                cartModal.style.display = 'flex';
+                updateCartUI();
+            }
+
+            function hideCartModal() {
+                cartModal.style.display = 'none';
+            }
+
+            // --- WhatsApp Integration ---
+            function sendWhatsAppMessage() {
+                if (cart.length === 0) {
+                    const messageBox = document.createElement('div');
+                    messageBox.innerHTML = `
+                        <div class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-[200]">
+                            <div class="bg-gray-800 text-white p-8 rounded-lg shadow-2xl relative w-80 text-center">
+                                <p class="text-lg font-bold">Your cart is empty.</p>
+                                <button class="mt-4 bg-white text-black font-bold py-2 px-4 rounded-full transition-colors" onclick="this.parentNode.parentNode.remove()">OK</button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(messageBox);
+                    return;
+                }
+
+                const whatsappNumber = '2348167357149';
+                let message = "Hello Yiza's Emporium, I would like to place an order for the following items:\n\n";
+                let totalCost = 0;
+
+                cart.forEach(item => {
+                    message += `- ${item.name} (Qty: ${item.quantity}) - ₦${item.price.toLocaleString('en-NG')}\n`;
+                    totalCost += item.price * item.quantity;
+                });
+
+                message += `\nTotal Cost: ₦${totalCost.toLocaleString('en-NG')}\n`;
+                message += `\nLooking forward to hearing from you!`;
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                window.open(whatsappUrl, '_blank');
+                hideCartModal();
+            }
+
+            // --- Event Listeners ---
+            cartButton.addEventListener('click', showCartModal);
+            closeCartModalButton.addEventListener('click', hideCartModal);
+            whatsappOrderButton.addEventListener('click', sendWhatsAppMessage);
+
+            // Initial fetch and render
+            fetchAndRenderCollections();
+        });
+    </script>
+</body>
+</html>

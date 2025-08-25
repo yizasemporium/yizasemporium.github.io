@@ -1,0 +1,211 @@
+[
+  {
+    "name": "Embroidered Dubai Gown with Veils",
+    "category": "Women Wears",
+    "description": "Elegant embroidered Dubai-style gown with matching veils.",
+    "price": 35000,
+    "images": [
+      "Embroidered_Dubai_Gown_with_Veils.jpeg",
+      "Embroidered_Dubai_Gown_with_Veilsv.jpeg",
+      "Embroidered_Dubai_Gown_with_Veilsvv.jpeg",
+      "Embroidered_Dubai_Gown_with_Veilsvvv.jpeg"
+    ]
+  },
+  {
+    "name": "Small Chiganvy Ankara",
+    "category": "Women Wears",
+    "description": "Vibrant small Chiganvy Ankara fabric, ideal for stylish outfits.",
+    "price": 14000,
+    "images": [
+      "ChiganvyAnkara.jpeg",
+      "ChiganvyAnkarav.jpeg",
+      "ChiganvyAnkaravv.jpeg",
+      "ChiganvyAnkaravvv.jpeg"
+    ]
+  },
+  {
+    "name": "Laces",
+    "category": "Women Wears",
+    "description": "Premium lace fabric suitable for dresses and traditional wear.",
+    "price": 33000,
+    "images": [
+      "Laces.jpeg",
+      "Lacesv.jpeg",
+      "Lacesvv.jpeg",
+      "Lacesvvv.jpeg"
+    ]
+  },
+  {
+    "name": "Embroidered and Plain",
+    "category": "Women Wears",
+    "description": "Combination of embroidered and plain fabrics including Super Wax Gold, Poplin Gold, and Chiganvy Cotonou.",
+    "price": 65000,
+    "images": [
+      "Embroidered_and_Plain.jpeg",
+      "Embroidered_and_Plainv.jpeg",
+      "Embroidered_and_Plainvv.jpeg",
+      "Embroidered_and_Plainvvv.jpeg"
+    ]
+  },
+  {
+    "name": "Quality Stoned Gown with Veil and Belt",
+    "category": "Women Wears",
+    "description": "High-quality stoned gown featuring a veil and belt for a complete look.",
+    "price": 15000,
+    "images": [
+      "Quality_Stoned.jpeg",
+      "Quality_Stonedv.jpeg",
+      "Quality_Stonedvv.jpeg",
+      "Quality_Stonedvvv.jpeg"
+    ]
+  },
+  {
+    "name": "Material Gown with Veils",
+    "category": "Women Wears",
+    "description": "Stylish gown made from premium materials, includes matching veils.",
+    "price": 11000,
+    "images": [
+      "Material_Gown_with_Veils.jpeg",
+      "Material_Gown_with_Veilsv.jpeg",
+      "Material_Gown_with_Veilsvv.jpeg",
+      "Material_Gown_with_Veilsvvv.jpeg"
+    ]
+  },
+  {
+    "name": "Egyptian Abaya",
+    "category": "Women Wears",
+    "description": "Traditional Egyptian Abaya with intricate embroidery.",
+    "price": 47000,
+    "images": [
+      "EgyptianAbaya.jpeg",
+      "EgyptianAbayavvvv.jpeg",
+      "EgyptianAbayavv.jpeg",
+      "EgyptianAbayavvv.jpeg"
+    ]
+  },
+  {
+    "name": "Egyptian Abaya",
+    "category": "Women Wears",
+    "description": "Elegant Egyptian Abaya, available in multiple sizes.",
+    "price": 44000,
+    "images": [
+      "Egyptian_Abaya.jpeg",
+      "Egyptian_Abayav.jpeg",
+      "Egyptian_Abayavv.jpeg",
+      "Egyptian_Abayavvv.jpeg"
+    ]
+  },
+  {
+    "name": "Women Shoes",
+    "category": "Women Shoes",
+    "description": "Stylish women's shoes available in sizes 37 to 41.",
+    "price": 20000,
+    "images": [
+      "Women_Shoes.jpeg",
+      "Women_Shoesv.jpeg",
+      "Women_Shoesvv.jpeg",
+      "Women_Shoesvvv.jpeg"
+    ]
+  },
+  {
+    "name": "Wisteria Heels",
+    "category": "Women Shoes",
+    "description": "Elegant Wisteria heels with ankle strap, sizes 37 to 41.",
+    "price": 15000,
+    "images": [
+      "west.jpeg"
+    ]
+  },
+  {
+    "name": "Wisteria Small Heel",
+    "category": "Women Shoes",
+    "description": "Low heel Wisteria shoes, ideal for comfort and style.",
+    "price": 12000,
+    "images": [
+      "Wisteria_Small_Heel.jpeg",
+      "Wisteria_Small_Heelv.jpeg",
+      "Wisteria_Small_Heelvv.jpeg",
+      "Wisteria_Small_Heelvvv.jpeg"
+    ]
+  },
+  {
+    "name": "Wisteria Flats",
+    "category": "Women Shoes",
+    "description": "Comfortable Wisteria flats available in sizes 37 to 41.",
+    "price": 10000,
+    "images": [
+      "Wisteria_Flatsv.jpeg",
+      "Wisteria_Flatsvv.jpeg",
+      "Wisteria_Flatsvvv.jpeg",
+      "Wisteria_Flats.jpeg"
+    ]
+  },
+  {
+    "name": "NEW GIOVANNI SWISS",
+    "category": "Men Materials and Jallabs",
+    "description": "Premium Giovanni Swiss fabric, 10,000 per yard. Sizes 36 to 41.",
+    "price": 21000,
+    "images": [
+      "NEW_GIOVANNI_SWISS.jpeg",
+      "NEW_GIOVANNI_SWISSv.jpeg",
+      "NEW_GIOVANNI_SWISSvv.jpeg",
+      "NEW_GIOVANNI_SWISSvvv.jpeg"
+    ]
+  },
+  {
+    "name": "FILTEX VIP",
+    "category": "Men Materials and Jallabs",
+    "description": "Luxury Filtex VIP fabric, sold at 6,100 per yard.",
+    "price": 6100,
+    "images": ["FILTEX_VIP.jpeg", "FILTEX_VIPv.jpeg", "FILTEX_VIPvv.jpeg", "FILTEX_VIPvvv.jpeg"]
+  },
+  {
+    "name": "JACK CARTER",
+    "category": "Men Materials and Jallabs",
+    "description": "100% Cotton Jack Carter fabric, ideal for traditional menswear.",
+    "price": 4600,
+    "images": ["JACK_CARTER.jpeg", "JACK_CARTERv.jpeg", "JACK_CARTERvv.jpeg", "JACK_CARTERvvv.jpeg"]
+  },
+  {
+    "name": "ALAFDAL JALLAB",
+    "category": "Men Materials and Jallabs",
+    "description": "Premium Alafdal Jallab available in sizes 56, 58, 60, 62.",
+    "price": 25000,
+    "images": ["ALAFDAL_JALLAB.jpeg", "ALAFDAL_JALLABv.jpeg", "ALAFDAL_JALLABvv.jpeg", "ALAFDAL_JALLABvvv.jpeg"]
+  },
+  {
+    "name": "JALLABS",
+    "category": "Men Materials and Jallabs",
+    "description": "Traditional Jallabs available in sizes 54, 56, 58, 60, 62.",
+    "price": 15000,
+    "images": ["JALLABS.jpeg", "JALLABSv.jpeg", "JALLABSvv.jpeg", "JALLABSvvv.jpeg"]
+  },
+  {
+    "name": "COTTON EMIRATES",
+    "category": "Men Materials and Jallabs",
+    "description": "High-quality Cotton Emirates fabric, sizes 54, 56, 58, 60, 62.",
+    "price": 26000,
+    "images": ["COTTON_EMIRATES.jpeg", "COTTON_EMIRATESv.jpeg", "COTTON_EMIRATESvv.jpeg", "COTTON_EMIRATESvvv.jpeg"]
+  },
+  {
+    "name": "NEW SUPREME LACES",
+    "category": "Men Materials and Jallabs",
+    "description": "Stylish Supreme Laces for traditional wear.",
+    "price": 29000,
+    "images": ["NEW_SUPREME_LACES.jpeg", "NEW_SUPREME_LACESv.jpeg", "NEW_SUPREME_LACESvv.jpeg", "NEW_SUPREME_LACESvvv.jpeg"]
+  },
+  {
+    "name": "SUPREME UK LACE",
+    "category": "Men Materials and Jallabs",
+    "description": "High-end Supreme UK Lace for elegant menswear.",
+    "price": 38000,
+    "images": ["SUPREME_UK_LACE.jpeg", "SUPREME_UK_LACEv.jpeg", "SUPREME_UK_LACEvv.jpeg", "SUPREME_UK_LACEvvv.jpeg"]
+  },
+  {
+    "name": "Luggage Box",
+    "category": "Luggage and Travel items",
+    "description": "Set of 5 durable luggage boxes for travel and storage.",
+    "price": 120000,
+    "images": ["boxes.jpeg", "boxesv.jpeg", "boxesvv.jpeg", "boxesvvv.jpeg"]
+  }
+]
